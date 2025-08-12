@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snippet Collection</title>
+  <link rel="stylesheet" href="collection.css">
+  <script src="pyodide/pyodide.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>📋 Snippet Collection</h1>
+        <div class="header-actions">
+          <div class="search-box">
+            <input 
+              v-model="searchQuery"
+              @input="filterSnippets"
+              type="text" 
+              placeholder="Search snippets..."
+              class="search-input"
+            >
+          </div>
+          <select v-model="filterLanguage" @change="filterSnippets" class="filter-select">
+            <option value="">All Languages</option>
+            <option v-for="lang in availableLanguages" :key="lang" :value="lang">
+              {{ lang }}
+            </option>
+          </select>
+          <select v-model="filterPlatform" @change="filterSnippets" class="filter-select">
+            <option value="">All Platforms</option>
+            <option v-for="platform in availablePlatforms" :key="platform" :value="platform">
+              {{ platform }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Loading State -->
+    <div v-if="loading" class="loading">
+      <div class="loading-spinner"></div>
+      <p>Loading snippets...</p>
+    </div>
+
+    <!-- Main Content -->
+    <main v-else class="main-content">
+      <div class="stats-bar">
+        <span>{{ filteredSnippets.length }} snippets</span>
+        <div class="view-toggle">
+          <button 
+            @click="viewMode = 'grid'" 
+            :class="{ active: viewMode === 'grid' }"
+            class="view-btn"
+          >
+            📱 Grid
+          </button>
+          <button 
+            @click="viewMode = 'list'" 
+            :class="{ active: viewMode === 'list' }"
+            class="view-btn"
+          >
+            📝 List
+          </button>
+        </div>
+      </div>
+
+      <!-- Snippets Grid/List -->
+      <div :class="['snippets-container', viewMode]">
+        <div 
+          v-for="snippet in filteredSnippets" 
+          :key="snippet.id"
+          class="snippet-card"
+          :class="{ 'snippet-running': runningSnippets.has(snippet.id) }"
+        >
+          <div class="snippet-header">
+            <div class="snippet-meta">
+              <span class="snippet-language" :class="`lang-${snippet.language}`">
+                {{ snippet.language }}
+              </span>
+              <span class="snippet-platform">{{ snippet.platform }}</span>
+            </div>
+            <div class="snippet-actions">
+              <button 
+                @click="runSnippet(snippet)"
+                :disabled="runningSnippets.has(snippet.id) || !canRun(snippet)"
+                class="btn btn-run"
+                :title="canRun(snippet) ? 'Run snippet' : 'Only Python snippets can be run'"
+              >
+                {{ runningSnippets.has(snippet.id) ? '⏳' : '▶️' }}
+                {{ runningSnippets.has(snippet.id) ? 'Running' : 'Run' }}
+              </button>
+              <button @click="copySnippet(snippet)" class="btn btn-copy" title="Copy to clipboard">
+                📋 Copy
+              </button>
+              <button @click="deleteSnippet(snippet.id)" class="btn btn-delete" title="Delete snippet">
+                🗑️
+              </button>
+            </div>
+          </div>
+          
+          <div class="snippet-title">{{ snippet.title }}</div>
+          
+          <div class="snippet-code">
+            <pre><code :class="`language-${snippet.language}`">{{ snippet.code }}</code></pre>
+          </div>
+          
+          <div v-if="snippet.context" class="snippet-context">
+            <strong>Context:</strong> {{ snippet.context }}
+          </div>
+          
+          <!-- Output Panel -->
+          <div v-if="snippetOutputs[snippet.id]" class="snippet-output">
+            <div class="output-header">
+              <span>Output:</span>
+              <button @click="clearOutput(snippet.id)" class="btn-clear">Clear</button>
+            </div>
+            <pre class="output-content" :class="{ 'has-error': snippetOutputs[snippet.id].error }">{{ snippetOutputs[snippet.id].content }}</pre>
+          </div>
+          
+          <div class="snippet-footer">
+            <span class="snippet-date">{{ formatDate(snippet.createdAt) }}</span>
+            <a :href="snippet.url" target="_blank" class="snippet-source">View Source</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div v-if="filteredSnippets.length === 0 && !loading" class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>No snippets found</h3>
+        <p v-if="searchQuery || filterLanguage || filterPlatform">
+          Try adjusting your filters or search query.
+        </p>
+        <p v-else>
+          Start collecting snippets from AI chat platforms!
+        </p>
+      </div>
+    </main>
+
+    <!-- Python Runtime Status -->
+    <div v-if="pyodideStatus" class="runtime-status" :class="pyodideStatus.type">
+      {{ pyodideStatus.message }}
+    </div>
+  </div>
+
+  <script src="vue.min.js"></script>
+  <script src="collection.js"></script>
+</body>
+</html>

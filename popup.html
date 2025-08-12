@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snippet Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header class="popup-header">
+      <h1>Snippet Collector</h1>
+      <div class="stats">
+        <span class="snippet-count">{{ snippetCount }} snippets</span>
+      </div>
+    </header>
+    
+    <main class="popup-main">
+      <div class="action-buttons">
+        <button @click="openCollection" class="btn btn-primary">
+          📚 View Collection
+        </button>
+        <button @click="refreshSnippets" class="btn btn-secondary">
+          🔄 Refresh
+        </button>
+      </div>
+      
+      <div class="recent-snippets" v-if="recentSnippets.length > 0">
+        <h3>Recent Snippets</h3>
+        <div class="snippet-list">
+          <div 
+            v-for="snippet in recentSnippets" 
+            :key="snippet.id"
+            class="snippet-item"
+            @click="viewSnippet(snippet)"
+          >
+            <div class="snippet-header">
+              <span class="snippet-language">{{ snippet.language }}</span>
+              <span class="snippet-platform">{{ snippet.platform }}</span>
+            </div>
+            <div class="snippet-title">{{ snippet.title }}</div>
+            <div class="snippet-preview">{{ getPreview(snippet.code) }}</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="empty-state" v-else>
+        <p>No snippets collected yet.</p>
+        <p>Visit an AI chat platform and look for the "📋 Collect" button on code blocks!</p>
+      </div>
+    </main>
+    
+    <footer class="popup-footer">
+      <div class="settings-link">
+        <a href="#" @click="openSettings">⚙️ Settings</a>
+      </div>
+    </footer>
+  </div>
+  
+  <script src="vue.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

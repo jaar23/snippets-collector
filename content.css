@@ -1,0 +1,66 @@
+/* Styles for the content script */
+.snippet-collector-btn {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  background: #007bff !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  cursor: pointer !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+  z-index: 1000 !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+}
+
+.snippet-collector-btn:hover {
+  background: #0056b3 !important;
+  transform: scale(1.05) !important;
+}
+
+.snippet-collector-btn:disabled {
+  background: #28a745 !important;
+  cursor: default !important;
+}
+
+.snippet-collector-btn:disabled:hover {
+  transform: none !important;
+}
+
+.snippet-container {
+  position: relative !important;
+}
+
+.snippet-container:hover .snippet-collector-btn {
+  opacity: 1 !important;
+}
+
+.snippet-collected {
+  background-color: rgba(212, 237, 218, 0.1) !important;
+  border-left: 4px solid #28a745 !important;
+}
+
+/* Platform-specific styles */
+/* ChatGPT specific */
+[data-testid*="conversation"] .snippet-container,
+.group .snippet-container {
+  margin: 2px 0 !important;
+}
+
+/* DeepSeek specific */
+.message-content .snippet-container {
+  margin: 4px 0 !important;
+}
+
+/* General code block improvements */
+pre:has(.snippet-collector-btn) {
+  padding-top: 32px !important;
+}
+
+.hljs:has(.snippet-collector-btn) {
+  padding-top: 32px !important;
+}

@@ -1,0 +1,51 @@
+{
+  "name": "snippet-collector-runner",
+  "version": "1.0.0",
+  "description": "Browser extension for collecting and running code snippets from AI chat platforms",
+  "main": "background.js",
+  "scripts": {
+    "build": "echo 'Building extension...'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linting configured'",
+    "package": "web-ext build"
+  },
+  "keywords": [
+    "browser-extension",
+    "code-snippets",
+    "ai",
+    "chatgpt",
+    "webassembly",
+    "python",
+    "code-runner"
+  ],
+  "author": "Snippet Collector Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/snippet-collector-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/snippet-collector-runner/issues"
+  },
+  "homepage": "https://github.com/your-username/snippet-collector-runner#readme",
+  "devDependencies": {
+    "web-ext": "^7.8.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "webExt": {
+    "sourceDir": "./",
+    "artifactsDir": "./dist",
+    "ignoreFiles": [
+      "node_modules",
+      "*.pyc",
+      "*.git",
+      "README.md",
+      "package.json",
+      "package-lock.json",
+      ".gitignore",
+      "icons/create_icons.py"
+    ]
+  }
+}
